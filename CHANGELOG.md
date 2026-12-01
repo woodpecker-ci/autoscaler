@@ -1,9 +1,10 @@
 # Changelog
 
-## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-11-30
+## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-01
 
 ### 📦️ Dependency
 
+- Update module github.com/scaleway/scaleway-sdk-go to v1.41.0 [[#805](https://github.com/woodpecker-ci/autoscaler/pull/805)]
 - Update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.351.0 [[#804](https://github.com/woodpecker-ci/autoscaler/pull/804)]
 - Update golang deps non-major [[#803](https://github.com/woodpecker-ci/autoscaler/pull/803)]
 - Update golang deps non-major [[#802](https://github.com/woodpecker-ci/autoscaler/pull/802)]
