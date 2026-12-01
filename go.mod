@@ -19,7 +19,7 @@ require (
 	github.com/linode/linodego/v2 v2.11.0
 	github.com/oracle/oci-go-sdk/v65 v65.132.0
 	github.com/rs/zerolog v1.35.1
-	github.com/scaleway/scaleway-sdk-go v1.40.1
+	github.com/scaleway/scaleway-sdk-go v1.41.0
 	github.com/stretchr/testify v1.12.1
 	github.com/urfave/cli/v3 v3.14.0
 	github.com/vultr/govultr/v3 v3.34.0
