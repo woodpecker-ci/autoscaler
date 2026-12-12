@@ -4,7 +4,7 @@ when:
 
 steps:
   - name: release
-    image: docker.io/woodpeckerci/plugin-ready-release-go:4.1.5
+    image: docker.io/woodpeckerci/plugin-ready-release-go:4.2.0
     pull: true
     settings:
       git_email: woodpecker-bot@obermui.de

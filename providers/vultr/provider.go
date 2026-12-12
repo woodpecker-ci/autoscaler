@@ -121,7 +121,7 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 		Region:          p.region.ID,
 		Label:           agent.Name,
 		Tags:            tags,
-		OsID:            p.image.ID,
+		OSID:            p.image.ID,
 		EnableVPC:       new(false), // TODO: allow to use private networks
 		ActivationEmail: new(false),
 		SSHKeys:         p.sshKeys,
