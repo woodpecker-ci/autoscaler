@@ -1,9 +1,10 @@
 # Changelog
 
-## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-05
+## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-12
 
 ### 📦️ Dependency
 
+- Update docker.io/woodpeckerci/plugin-ready-release-go Docker tag to v4.2.0 [[#811](https://github.com/woodpecker-ci/autoscaler/pull/811)]
 - Update docker.io/woodpeckerci/plugin-ready-release-go Docker tag to v4.1.5 [[#807](https://github.com/woodpecker-ci/autoscaler/pull/807)]
 - Update module github.com/scaleway/scaleway-sdk-go to v1.41.0 [[#805](https://github.com/woodpecker-ci/autoscaler/pull/805)]
 - Update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.351.0 [[#804](https://github.com/woodpecker-ci/autoscaler/pull/804)]
