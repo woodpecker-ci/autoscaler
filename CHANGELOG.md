@@ -4,6 +4,7 @@
 
 ### 📦️ Dependency
 
+- Update pre-commit non-major [[#812](https://github.com/woodpecker-ci/autoscaler/pull/812)]
 - Update docker.io/woodpeckerci/plugin-ready-release-go Docker tag to v4.2.0 [[#811](https://github.com/woodpecker-ci/autoscaler/pull/811)]
 - Update docker.io/woodpeckerci/plugin-ready-release-go Docker tag to v4.1.5 [[#807](https://github.com/woodpecker-ci/autoscaler/pull/807)]
 - Update module github.com/scaleway/scaleway-sdk-go to v1.41.0 [[#805](https://github.com/woodpecker-ci/autoscaler/pull/805)]
