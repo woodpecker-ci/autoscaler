@@ -20,6 +20,10 @@
 - Update golang deps non-major [[#796](https://github.com/woodpecker-ci/autoscaler/pull/796)]
 - Update golang deps non-major [[#794](https://github.com/woodpecker-ci/autoscaler/pull/794)]
 
+### Misc
+
+- [pre-commit.ci] pre-commit autoupdate [[#809](https://github.com/woodpecker-ci/autoscaler/pull/809)]
+
 ## [2.1.0](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.0) - 2026-11-16
 
 ### ❤️ Thanks to all contributors! ❤️
