@@ -4,6 +4,7 @@
 
 ### 📦️ Dependency
 
+- Update module github.com/linode/linodego/v2 to v3 [[#808](https://github.com/woodpecker-ci/autoscaler/pull/808)]
 - Update golang deps non-major [[#806](https://github.com/woodpecker-ci/autoscaler/pull/806)]
 - Update pre-commit non-major [[#812](https://github.com/woodpecker-ci/autoscaler/pull/812)]
 - Update docker.io/woodpeckerci/plugin-ready-release-go Docker tag to v4.2.0 [[#811](https://github.com/woodpecker-ci/autoscaler/pull/811)]
