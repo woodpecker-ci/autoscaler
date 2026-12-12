@@ -79,7 +79,8 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 	}
 
 	userData, err := cloudinit.RenderUserDataTemplate(p.config, agent, cloudinit.RenderOption{
-		PreExec: blackholeMetadataAPI,
+		Capability: capability,
+		PreExec:    blackholeMetadataAPI,
 	})
 	if err != nil {
 		return fmt.Errorf("%s: cloudinit.RenderUserDataTemplate: %w", p.name, err)
@@ -232,18 +233,18 @@ func (p *provider) BillingModel() types.BillingModel {
 }
 
 func (p *provider) Capabilities(_ context.Context) ([]types.Capability, error) {
-	seen := map[string]bool{}
 	var caps []types.Capability
 
 	for _, c := range p.deployCandidates {
-		platform := "linux/" + hcloudArchToGoArch(c.serverType.Architecture)
-		if !seen[platform] {
-			seen[platform] = true
-			caps = append(caps, types.Capability{
-				Platform: platform,
-				Backend:  types.BackendDocker,
-			})
+		capability := types.Capability{
+			Platform:     "linux/" + hcloudArchToGoArch(c.serverType.Architecture),
+			Backend:      types.BackendDocker,
+			InstanceType: c.serverType.Name,
 		}
+		if c.location != nil {
+			capability.Location = c.location.Name
+		}
+		caps = types.AppendCapability(caps, capability)
 	}
 	return caps, nil
 }

@@ -126,7 +126,8 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 	}
 
 	userData, err := cloudinit.RenderUserDataTemplate(p.config, agent, cloudinit.RenderOption{
-		PreExec: blackholeMetadataAPI,
+		Capability: capability,
+		PreExec:    blackholeMetadataAPI,
 	})
 	if err != nil {
 		return fmt.Errorf("%s: cloudinit.RenderUserDataTemplate: %w", p.name, err)
@@ -197,8 +198,10 @@ func (p *provider) BillingModel() types.BillingModel {
 func (p *provider) Capabilities(_ context.Context) ([]types.Capability, error) {
 	// DigitalOcean only offers x86_64 droplet sizes
 	return []types.Capability{{
-		Platform: "linux/amd64",
-		Backend:  types.BackendDocker,
+		Platform:     "linux/amd64",
+		Backend:      types.BackendDocker,
+		Location:     p.region.Slug,
+		InstanceType: p.size.Slug,
 	}}, nil
 }
 

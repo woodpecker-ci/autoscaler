@@ -28,7 +28,7 @@ import (
 )
 
 func setupProvider(ctx context.Context, cmd *cli.Command, config *config.Config) (types.Provider, error) {
-	switch cmd.String("provider") {
+	switch config.Provider {
 	case "aws":
 		return aws.New(ctx, cmd, config)
 	case "digitalocean":
@@ -49,7 +49,7 @@ func setupProvider(ctx context.Context, cmd *cli.Command, config *config.Config)
 		return nil, fmt.Errorf("please select a provider")
 	}
 
-	return nil, fmt.Errorf("unknown provider: %s", cmd.String("provider"))
+	return nil, fmt.Errorf("unknown provider: %s", config.Provider)
 }
 
 func run(ctx context.Context, cmd *cli.Command) error {
@@ -93,6 +93,8 @@ func run(ctx context.Context, cmd *cli.Command) error {
 		Image:             cmd.String("agent-image"),
 		UserData:          cmd.String("cloudinit-template"),
 		ExtraAgentLabels:  agentLabels,
+		AutoAgentLabels:   cmd.Bool("auto-agent-labels"),
+		Provider:          cmd.String("provider"),
 		Environment:       agentEnvironment,
 	}
 

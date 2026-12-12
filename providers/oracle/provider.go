@@ -5,7 +5,6 @@ import (
 	b64 "encoding/base64"
 	"errors"
 	"fmt"
-	"slices"
 
 	"github.com/oracle/oci-go-sdk/v65/common"
 	"github.com/oracle/oci-go-sdk/v65/core"
@@ -166,7 +165,7 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 		return fmt.Errorf("%s: only the docker backend is supported, got %q", p.name, capability.Backend)
 	}
 
-	metadata, err := p.instanceMetadata(agent)
+	metadata, err := p.instanceMetadata(agent, capability)
 	if err != nil {
 		return err
 	}
@@ -240,12 +239,18 @@ func (p *provider) ListDeployedAgentNames(ctx context.Context) ([]string, error)
 }
 
 func (p *provider) Capabilities(_ context.Context) ([]types.Capability, error) {
+	var location string
+	if len(p.availabilityDomains) == 1 {
+		location = p.availabilityDomains[0]
+	}
 	var caps []types.Capability
 	for _, shape := range p.shapes {
-		capability := types.Capability{Platform: shape.platform, Backend: types.BackendDocker}
-		if !slices.Contains(caps, capability) {
-			caps = append(caps, capability)
-		}
+		caps = types.AppendCapability(caps, types.Capability{
+			Platform:     shape.platform,
+			Backend:      types.BackendDocker,
+			Location:     location,
+			InstanceType: shape.name,
+		})
 	}
 	return caps, nil
 }
@@ -254,9 +259,10 @@ func (p *provider) BillingModel() types.BillingModel {
 	return types.BillingPerSecond
 }
 
-func (p *provider) instanceMetadata(agent *woodpecker.Agent) (map[string]string, error) {
+func (p *provider) instanceMetadata(agent *woodpecker.Agent, capability types.Capability) (map[string]string, error) {
 	userData, err := cloudinit.RenderUserDataTemplate(p.config, agent, cloudinit.RenderOption{
-		PreExec: blockMetadataAPI,
+		Capability: capability,
+		PreExec:    blockMetadataAPI,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("%s: cloudinit.RenderUserDataTemplate: %w", p.name, err)

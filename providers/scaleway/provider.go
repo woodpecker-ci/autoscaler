@@ -115,7 +115,7 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 	}
 
 	for i, c := range matched {
-		err := p.createAndBoot(ctx, agent, c)
+		err := p.createAndBoot(ctx, agent, capability, c)
 		if err == nil {
 			return nil
 		}
@@ -134,21 +134,17 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 }
 
 func (p *provider) Capabilities(_ context.Context) ([]types.Capability, error) {
-	seen := make(map[string]struct{})
 	var caps []types.Capability
 	for _, c := range p.candidates {
 		goarch := scwArchToGoArch(c.serverType.Arch)
 		if goarch == "" {
 			continue
 		}
-		platform := "linux/" + goarch
-		if _, exists := seen[platform]; exists {
-			continue
-		}
-		seen[platform] = struct{}{}
-		caps = append(caps, types.Capability{
-			Platform: platform,
-			Backend:  types.BackendDocker,
+		caps = types.AppendCapability(caps, types.Capability{
+			Platform:     "linux/" + goarch,
+			Backend:      types.BackendDocker,
+			Location:     c.zone.String(),
+			InstanceType: c.rawType,
 		})
 	}
 	return caps, nil
@@ -192,12 +188,12 @@ func (p *provider) ListDeployedAgentNames(ctx context.Context) ([]string, error)
 	return names, nil
 }
 
-func (p *provider) createAndBoot(ctx context.Context, agent *woodpecker.Agent, c deployCandidate) error {
+func (p *provider) createAndBoot(ctx context.Context, agent *woodpecker.Agent, capability types.Capability, c deployCandidate) error {
 	inst, err := p.createInstance(ctx, agent, c)
 	if err != nil {
 		return err
 	}
-	if err := p.setCloudInit(ctx, agent, inst); err != nil {
+	if err := p.setCloudInit(ctx, agent, capability, inst); err != nil {
 		return err
 	}
 	log.Info().Str("type", c.rawType).Str("zone", c.zone.String()).
@@ -231,9 +227,10 @@ func (p *provider) createInstance(ctx context.Context, agent *woodpecker.Agent, 
 	return res.Server, nil
 }
 
-func (p *provider) setCloudInit(ctx context.Context, agent *woodpecker.Agent, inst *instance.Server) error {
+func (p *provider) setCloudInit(ctx context.Context, agent *woodpecker.Agent, capability types.Capability, inst *instance.Server) error {
 	ud, err := cloudinit.RenderUserDataTemplate(p.config, agent, cloudinit.RenderOption{
-		PreExec: blackholeMetadataAPI,
+		Capability: capability,
+		PreExec:    blackholeMetadataAPI,
 	})
 	if err != nil {
 		return err
