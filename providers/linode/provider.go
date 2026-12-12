@@ -111,7 +111,8 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 	}
 
 	userData, err := cloudinit.RenderUserDataTemplate(p.config, agent, cloudinit.RenderOption{
-		PreExec: blackholeMetadataAPI,
+		Capability: capability,
+		PreExec:    blackholeMetadataAPI,
 	})
 	if err != nil {
 		return fmt.Errorf("%s: cloudinit.RenderUserDataTemplate: %w", p.name, err)
@@ -143,10 +144,15 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 
 func (p *provider) Capabilities(_ context.Context) ([]types.Capability, error) {
 	// Linode is an x86-64 only platform; the resolved instanceType confirms it exists.
-	return []types.Capability{{
-		Platform: "linux/amd64",
-		Backend:  types.BackendDocker,
-	}}, nil
+	capability := types.Capability{
+		Platform:     "linux/amd64",
+		Backend:      types.BackendDocker,
+		InstanceType: p.instanceType.ID,
+	}
+	if p.region != nil {
+		capability.Location = p.region.ID
+	}
+	return []types.Capability{capability}, nil
 }
 
 func (p *provider) getAgent(ctx context.Context, agent *woodpecker.Agent) (*linodego.Instance, error) {

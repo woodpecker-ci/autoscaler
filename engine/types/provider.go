@@ -109,6 +109,28 @@ type Provider interface {
 type Capability struct {
 	Platform string
 	Backend  Backend
+
+	// Only publish values guaranteed across all candidates for this pair.
+	Location     string
+	InstanceType string
+}
+
+// AppendCapability preserves provider preference order and one scheduling
+// bucket per platform/backend. A fallback must never break a label promise.
+func AppendCapability(caps []Capability, candidate Capability) []Capability {
+	for i, c := range caps {
+		if c.Platform != candidate.Platform || c.Backend != candidate.Backend {
+			continue
+		}
+		if c.Location != candidate.Location {
+			caps[i].Location = ""
+		}
+		if c.InstanceType != candidate.InstanceType {
+			caps[i].InstanceType = ""
+		}
+		return caps
+	}
+	return append(caps, candidate)
 }
 
 type Backend string
