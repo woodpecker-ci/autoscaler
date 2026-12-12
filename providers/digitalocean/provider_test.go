@@ -486,32 +486,32 @@ func newTestAPIServer(t *testing.T, handler testAPIHandler) *httptest.Server {
 
 		switch {
 		case r.Method == http.MethodGet && r.URL.Path == "/v2/regions":
-			_ = json.NewEncoder(w).Encode(map[string]any{"regions": handler.regions})
+			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{"regions": handler.regions}))
 		case r.Method == http.MethodGet && r.URL.Path == "/v2/sizes":
-			_ = json.NewEncoder(w).Encode(map[string]any{"sizes": handler.sizes})
+			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{"sizes": handler.sizes}))
 		case r.Method == http.MethodGet && r.URL.Path == "/v2/images":
-			_ = json.NewEncoder(w).Encode(map[string]any{"images": handler.images})
+			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{"images": handler.images}))
 		case r.Method == http.MethodGet && r.URL.Path == "/v2/account/keys":
-			_ = json.NewEncoder(w).Encode(map[string]any{"ssh_keys": handler.sshKeys})
+			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{"ssh_keys": handler.sshKeys}))
 		case r.Method == http.MethodPost && r.URL.Path == "/v2/account/keys":
 			var req godo.KeyCreateRequest
 			require.NoError(t, json.NewDecoder(r.Body).Decode(&req))
 			if handler.onCreateKey != nil {
 				handler.onCreateKey(t, req)
 			}
-			_ = json.NewEncoder(w).Encode(map[string]any{"ssh_key": godo.Key{Name: req.Name, Fingerprint: "ge:ne:ra:te:d"}})
+			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{"ssh_key": godo.Key{Name: req.Name, Fingerprint: "ge:ne:ra:te:d"}}))
 		case r.Method == http.MethodGet && r.URL.Path == "/v2/vpc_nat_gateways":
-			_ = json.NewEncoder(w).Encode(map[string]any{"vpc_nat_gateways": handler.natGateways})
+			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{"vpc_nat_gateways": handler.natGateways}))
 		case r.Method == http.MethodGet && r.URL.Path == "/v2/droplets":
 			tag := r.URL.Query().Get("tag_name")
-			_ = json.NewEncoder(w).Encode(map[string]any{"droplets": handler.dropletsByTag[tag]})
+			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{"droplets": handler.dropletsByTag[tag]}))
 		case r.Method == http.MethodPost && r.URL.Path == "/v2/droplets":
 			var req dropletCreateBody
 			require.NoError(t, json.NewDecoder(r.Body).Decode(&req))
 			if handler.onCreateDroplet != nil {
 				handler.onCreateDroplet(t, req)
 			}
-			_ = json.NewEncoder(w).Encode(map[string]any{"droplet": godo.Droplet{ID: 1, Name: req.Name, Status: "new"}})
+			require.NoError(t, json.NewEncoder(w).Encode(map[string]any{"droplet": godo.Droplet{ID: 1, Name: req.Name, Status: "new"}}))
 		case r.Method == http.MethodDelete && strings.HasPrefix(r.URL.Path, "/v2/droplets/"):
 			id, err := strconv.Atoi(strings.TrimPrefix(r.URL.Path, "/v2/droplets/"))
 			require.NoError(t, err)
