@@ -92,19 +92,24 @@ clean: ## Clean build artifacts
 	@[ "1" != "$(shell docker image ls woodpecker/make:local -a | wc -l)" ] && docker image rm woodpecker/make:local || echo no docker image to clean
 
 
-install-tools: ## Install development tools
-	@hash golangci-lint > /dev/null 2>&1; if [ $$? -ne 0 ]; then \
-		go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION); \
-	fi ; \
-	hash lint > /dev/null 2>&1; if [ $$? -ne 0 ]; then \
-		go install github.com/rs/zerolog/cmd/lint@latest; \
-	fi ; \
-	hash gofumpt > /dev/null 2>&1; if [ $$? -ne 0 ]; then \
-		go install mvdan.cc/gofumpt@$(GOFUMPT_VERSION); \
-	fi ; \
-	hash mockery > /dev/null 2>&1; if [ $$? -ne 0 ]; then \
-		go install github.com/vektra/mockery/v3@latest; \
-	fi ; \
+.PHONY: install-golangci-lint
+install-golangci-lint: ## Install golangci-lint
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
+
+.PHONY: install-gofumpt
+install-gofumpt: ## Install gofumpt
+	go install mvdan.cc/gofumpt@$(GOFUMPT_VERSION)
+
+.PHONY: install-zerolog-lint
+install-zerolog-lint: ## Install zerolog linter
+	go install github.com/rs/zerolog/cmd/lint@latest
+
+.PHONY: install-mockery
+install-mockery: ## Install mockery
+	go install github.com/vektra/mockery/v3@latest
+
+.PHONY: install-tools
+install-tools: install-golangci-lint install-gofumpt install-zerolog-lint install-mockery ## Install development tools
 
 ##@ Test
 
