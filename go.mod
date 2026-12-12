@@ -16,7 +16,7 @@ require (
 	github.com/gophercloud/gophercloud/v2 v2.16.0
 	github.com/hetznercloud/hcloud-go/v2 v2.54.0
 	github.com/joho/godotenv v1.5.1
-	github.com/linode/linodego/v2 v2.11.0
+	github.com/linode/linodego/v3 v3.0.1
 	github.com/oracle/oci-go-sdk/v65 v65.133.0
 	github.com/rs/zerolog v1.35.1
 	github.com/scaleway/scaleway-sdk-go v1.42.0
@@ -60,6 +60,6 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
-	gopkg.in/ini.v1 v1.67.3 // indirect
+	gopkg.in/ini.v1 v1.68.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
