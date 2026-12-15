@@ -1,9 +1,10 @@
 # Changelog
 
-## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-12
+## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-15
 
 ### 📦️ Dependency
 
+- Update golang deps non-major [[#815](https://github.com/woodpecker-ci/autoscaler/pull/815)]
 - Update dependency golangci/golangci-lint to v2.16.0 [[#810](https://github.com/woodpecker-ci/autoscaler/pull/810)]
 - Update module github.com/linode/linodego/v2 to v3 [[#808](https://github.com/woodpecker-ci/autoscaler/pull/808)]
 - Update golang deps non-major [[#806](https://github.com/woodpecker-ci/autoscaler/pull/806)]
