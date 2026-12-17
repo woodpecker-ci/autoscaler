@@ -8,9 +8,9 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.51.0
 	github.com/aws/aws-sdk-go-v2/config v1.34.1
 	github.com/aws/aws-sdk-go-v2/credentials v1.22.1
-	github.com/aws/aws-sdk-go-v2/service/ec2 v1.355.1
+	github.com/aws/aws-sdk-go-v2/service/ec2 v1.356.0
 	github.com/aws/aws-sdk-go-v2/service/sts v1.57.1
-	github.com/aws/smithy-go v1.31.0
+	github.com/aws/smithy-go v1.31.1
 	github.com/digitalocean/godo v1.256.0
 	github.com/docker/go-units v0.5.0
 	github.com/gophercloud/gophercloud/v2 v2.16.0
@@ -22,7 +22,7 @@ require (
 	github.com/scaleway/scaleway-sdk-go v1.43.0
 	github.com/stretchr/testify v1.12.1
 	github.com/urfave/cli/v3 v3.15.2
-	github.com/vultr/govultr/v3 v3.35.0
+	github.com/vultr/govultr/v3 v3.35.1
 	go.woodpecker-ci.org/woodpecker/v3 v3.21.0
 	golang.org/x/crypto v0.62.0
 	golang.org/x/net v0.65.0
