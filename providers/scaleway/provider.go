@@ -324,5 +324,5 @@ func (p *provider) haltInstance(ctx context.Context, inst *instance.Server) erro
 }
 
 func (p *provider) BillingModel() types.BillingModel {
-	return types.BillingPerSecond
+	return types.BillingHourlyRoundUp
 }
