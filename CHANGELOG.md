@@ -1,9 +1,10 @@
 # Changelog
 
-## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-17
+## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-19
 
 ### 📦️ Dependency
 
+- Update golang deps non-major [[#818](https://github.com/woodpecker-ci/autoscaler/pull/818)]
 - Update golang deps non-major [[#817](https://github.com/woodpecker-ci/autoscaler/pull/817)]
 - Update golang deps non-major [[#816](https://github.com/woodpecker-ci/autoscaler/pull/816)]
 - Update golang deps non-major [[#815](https://github.com/woodpecker-ci/autoscaler/pull/815)]
