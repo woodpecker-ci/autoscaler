@@ -4,6 +4,7 @@
 
 ### 📦️ Dependency
 
+- Update pre-commit hook hadolint/hadolint to v2.17.0 [[#819](https://github.com/woodpecker-ci/autoscaler/pull/819)]
 - Update golang deps non-major [[#818](https://github.com/woodpecker-ci/autoscaler/pull/818)]
 - Update golang deps non-major [[#817](https://github.com/woodpecker-ci/autoscaler/pull/817)]
 - Update golang deps non-major [[#816](https://github.com/woodpecker-ci/autoscaler/pull/816)]
