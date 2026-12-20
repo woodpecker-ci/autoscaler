@@ -21,7 +21,10 @@ func TestMatchImagesOnlyAcceptsX64(t *testing.T) {
 }
 
 func TestCapabilitiesAdvertiseAMD64Only(t *testing.T) {
-	caps, err := (&provider{}).Capabilities(t.Context())
+	p := &provider{region: govultr.Region{ID: "ewr"}, plan: govultr.Plan{ID: "vc2-1c-1gb"}}
+	caps, err := p.Capabilities(t.Context())
 	require.NoError(t, err)
-	assert.Equal(t, []types.Capability{{Platform: "linux/amd64", Backend: types.BackendDocker}}, caps)
+	assert.Equal(t, []types.Capability{{
+		Platform: "linux/amd64", Backend: types.BackendDocker, Location: "ewr", InstanceType: "vc2-1c-1gb",
+	}}, caps)
 }

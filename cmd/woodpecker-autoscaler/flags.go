@@ -124,4 +124,10 @@ var flags = []cli.Flag{
 		Usage:   "add additional labels the agent will report to the server. list with key=value pairs",
 		Sources: cli.EnvVars("WOODPECKER_AGENT_LABELS"),
 	},
+	&cli.BoolFlag{
+		Name:    "auto-agent-labels",
+		Value:   true,
+		Usage:   "label agents with the provider and known location and instance type",
+		Sources: cli.EnvVars("WOODPECKER_AUTO_AGENT_LABELS"),
+	},
 }

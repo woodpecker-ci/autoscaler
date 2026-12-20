@@ -198,7 +198,8 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 	}
 
 	userData, err := cloudinit.RenderUserDataTemplate(p.config, agent, cloudinit.RenderOption{
-		PreExec: blackholeMetadataAPI,
+		Capability: capability,
+		PreExec:    blackholeMetadataAPI,
 	})
 	if err != nil {
 		return fmt.Errorf("%s: cloudinit.RenderUserDataTemplate: %w", p.name, err)
@@ -372,7 +373,6 @@ func (p *provider) ListDeployedAgentNames(ctx context.Context) ([]string, error)
 }
 
 func (p *provider) Capabilities(_ context.Context) ([]types.Capability, error) {
-	seen := map[string]bool{}
 	var caps []types.Capability
 	var errs error
 
@@ -386,13 +386,12 @@ func (p *provider) Capabilities(_ context.Context) ([]types.Capability, error) {
 			errs = errors.Join(errs, err)
 			continue
 		}
-		if !seen[platform] {
-			seen[platform] = true
-			caps = append(caps, types.Capability{
-				Platform: platform,
-				Backend:  types.BackendDocker,
-			})
-		}
+		caps = types.AppendCapability(caps, types.Capability{
+			Platform:     platform,
+			Backend:      types.BackendDocker,
+			Location:     c.regionConfig.region,
+			InstanceType: string(c.instanceType.InstanceType),
+		})
 	}
 	if len(caps) == 0 && errs != nil {
 		return nil, errs

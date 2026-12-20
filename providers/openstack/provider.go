@@ -125,7 +125,8 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 	}
 
 	userData, err := cloudinit.RenderUserDataTemplate(p.config, agent, cloudinit.RenderOption{
-		PreExec: blackholeMetadataAPI,
+		Capability: capability,
+		PreExec:    blackholeMetadataAPI,
 	})
 	if err != nil {
 		return fmt.Errorf("%s: cloudinit.RenderUserDataTemplate: %w", p.name, err)

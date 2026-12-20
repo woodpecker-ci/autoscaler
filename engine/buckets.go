@@ -11,7 +11,7 @@ import (
 
 // agentBucket is one (capability, label-set) slot the autoscaler can deploy
 // into. Each bucket is rendered from one provider capability merged with
-// the global ExtraAgentLabels — agents we deploy for a bucket all advertise
+// the configured agent labels — agents we deploy for a bucket all advertise
 // the same labels, so they pick up the same set of pending tasks.
 type agentBucket struct {
 	Capability types.Capability
@@ -39,17 +39,18 @@ type bucketDecision struct {
 
 // agentBuckets renders the buckets the autoscaler can deploy into, in
 // stable order: capabilities first as advertised by the provider, each
-// merged with the configured ExtraAgentLabels.
+// merged with the custom labels an agent will report after boot.
 func (a *Autoscaler) agentBuckets() []agentBucket {
 	if len(a.providerCapabilities) == 0 {
 		return nil
 	}
 	out := make([]agentBucket, 0, len(a.providerCapabilities))
 	for _, c := range a.providerCapabilities {
+		labels := a.config.AgentLabelsFor(c)
 		out = append(out, agentBucket{
 			Capability:       c,
-			Labels:           a.scope.agentLabelsFor(c, a.config.ExtraAgentLabels),
-			ConfiguredLabels: maps.Clone(a.config.ExtraAgentLabels),
+			Labels:           a.scope.agentLabelsFor(c, labels),
+			ConfiguredLabels: labels,
 		})
 	}
 	return out

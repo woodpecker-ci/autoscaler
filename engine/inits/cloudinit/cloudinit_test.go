@@ -8,6 +8,7 @@ import (
 
 	"go.woodpecker-ci.org/autoscaler/config"
 	"go.woodpecker-ci.org/autoscaler/engine/inits/cloudinit"
+	"go.woodpecker-ci.org/autoscaler/engine/types"
 	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
 )
 
@@ -40,6 +41,36 @@ func TestRenderUserDataTemplate(t *testing.T) {
 	assert.Contains(t, userData, "bar")
 	assert.Contains(t, userData, "WOODPECKER_SERVER=test-address")
 	assert.Contains(t, userData, "WOODPECKER_AGENT_SECRET=test-token")
+}
+
+func TestAgentLabels(t *testing.T) {
+	const prefix = "autoscaler.woodpecker-ci.org/"
+	cfg := &config.Config{
+		Provider:        "hetznercloud",
+		AutoAgentLabels: true,
+		UserData:        "{{ .Environment.WOODPECKER_AGENT_LABELS }}",
+		ExtraAgentLabels: map[string]string{
+			prefix + "provider":       "custom",
+			"!" + prefix + "location": "eu",
+			"gpu":                     "no",
+		},
+	}
+	opts := cloudinit.RenderOption{Capability: types.Capability{Location: "nbg1", InstanceType: "cx23"}}
+	explicit := []string{prefix + "provider=custom", "!" + prefix + "location=eu", "gpu=no"}
+	render := func() []string {
+		t.Helper()
+		labels, err := cloudinit.RenderUserDataTemplate(cfg, &woodpecker.Agent{}, opts)
+		assert.NoError(t, err)
+		return strings.Split(labels, ",")
+	}
+	assert.ElementsMatch(t, append(explicit, prefix+"instance-type=cx23"), render())
+
+	opts.Capability.InstanceType = "cx23,extra=value"
+	assert.ElementsMatch(t, explicit, render())
+
+	opts.Capability.InstanceType = "cx23"
+	cfg.AutoAgentLabels = false
+	assert.ElementsMatch(t, explicit, render())
 }
 
 func TestRenderUserDataTemplate_Secure(t *testing.T) {

@@ -111,6 +111,8 @@ func (p *provider) resolveCapability(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("%s: %w", p.name, err)
 	}
+	capability.Location = p.region
+	capability.InstanceType = p.flavorRef
 	p.capability = &capability
 	return nil
 }

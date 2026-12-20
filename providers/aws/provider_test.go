@@ -222,18 +222,25 @@ func TestDeployAgentFallback(t *testing.T) {
 }
 
 func TestCapabilities(t *testing.T) {
+	want := []types.Capability{
+		{Platform: "linux/arm64", Backend: types.BackendDocker, Location: "eu-central-1", InstanceType: "t4g.micro"},
+		{Platform: "linux/amd64", Backend: types.BackendDocker, Location: "us-east-1", InstanceType: "m6i.large"},
+	}
 	t.Run("DerivedFromCandidates", func(t *testing.T) {
 		p := newDeployTestProvider(mocks.NewMockClient(t), testCandidates())
 		caps, err := p.Capabilities(t.Context())
 		assert.NoError(t, err)
-		assert.ElementsMatch(t, []types.Capability{dockerArm64Cap, dockerAmd64Cap}, caps)
+		assert.Equal(t, want, caps)
 	})
 
 	t.Run("DeduplicatesSamePlatform", func(t *testing.T) {
-		p := newDeployTestProvider(mocks.NewMockClient(t), testX86Candidates())
+		candidates := testX86Candidates()
+		p := newDeployTestProvider(mocks.NewMockClient(t), append(candidates, candidates[0]))
 		caps, err := p.Capabilities(t.Context())
 		assert.NoError(t, err)
-		assert.Equal(t, []types.Capability{dockerAmd64Cap}, caps)
+		assert.Equal(t, []types.Capability{
+			{Platform: "linux/amd64", Backend: types.BackendDocker, InstanceType: "m6i.large"},
+		}, caps)
 	})
 
 	t.Run("SkipsUnknownArchitectureWhenKnownCandidatesRemain", func(t *testing.T) {
@@ -241,7 +248,7 @@ func TestCapabilities(t *testing.T) {
 			append(testCandidates(), testUnknownArchCandidate()))
 		caps, err := p.Capabilities(t.Context())
 		assert.NoError(t, err)
-		assert.ElementsMatch(t, []types.Capability{dockerArm64Cap, dockerAmd64Cap}, caps)
+		assert.Equal(t, want, caps)
 	})
 
 	t.Run("FailsWhenEveryArchitectureIsUnknown", func(t *testing.T) {
