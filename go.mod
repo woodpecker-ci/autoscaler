@@ -21,7 +21,7 @@ require (
 	github.com/rs/zerolog v1.35.1
 	github.com/scaleway/scaleway-sdk-go v1.44.0
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v3 v3.16.2
+	github.com/urfave/cli/v3 v3.16.3
 	github.com/vultr/govultr/v3 v3.35.1
 	go.woodpecker-ci.org/woodpecker/v3 v3.21.0
 	golang.org/x/crypto v0.62.0
