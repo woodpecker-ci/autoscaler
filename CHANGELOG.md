@@ -1,5 +1,38 @@
 # Changelog
 
+## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-25
+
+### 📦️ Dependency
+
+- Update module github.com/urfave/cli/v3 to v3.16.3 [[#821](https://github.com/woodpecker-ci/autoscaler/pull/821)]
+- Update golang deps non-major [[#820](https://github.com/woodpecker-ci/autoscaler/pull/820)]
+- Update pre-commit hook hadolint/hadolint to v2.17.0 [[#819](https://github.com/woodpecker-ci/autoscaler/pull/819)]
+- Update golang deps non-major [[#818](https://github.com/woodpecker-ci/autoscaler/pull/818)]
+- Update golang deps non-major [[#817](https://github.com/woodpecker-ci/autoscaler/pull/817)]
+- Update golang deps non-major [[#816](https://github.com/woodpecker-ci/autoscaler/pull/816)]
+- Update golang deps non-major [[#815](https://github.com/woodpecker-ci/autoscaler/pull/815)]
+- Update dependency golangci/golangci-lint to v2.16.0 [[#810](https://github.com/woodpecker-ci/autoscaler/pull/810)]
+- Update module github.com/linode/linodego/v2 to v3 [[#808](https://github.com/woodpecker-ci/autoscaler/pull/808)]
+- Update golang deps non-major [[#806](https://github.com/woodpecker-ci/autoscaler/pull/806)]
+- Update pre-commit non-major [[#812](https://github.com/woodpecker-ci/autoscaler/pull/812)]
+- Update docker.io/woodpeckerci/plugin-ready-release-go Docker tag to v4.2.0 [[#811](https://github.com/woodpecker-ci/autoscaler/pull/811)]
+- Update docker.io/woodpeckerci/plugin-ready-release-go Docker tag to v4.1.5 [[#807](https://github.com/woodpecker-ci/autoscaler/pull/807)]
+- Update module github.com/scaleway/scaleway-sdk-go to v1.41.0 [[#805](https://github.com/woodpecker-ci/autoscaler/pull/805)]
+- Update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.351.0 [[#804](https://github.com/woodpecker-ci/autoscaler/pull/804)]
+- Update golang deps non-major [[#803](https://github.com/woodpecker-ci/autoscaler/pull/803)]
+- Update golang deps non-major [[#802](https://github.com/woodpecker-ci/autoscaler/pull/802)]
+- Update golang deps non-major [[#801](https://github.com/woodpecker-ci/autoscaler/pull/801)]
+- Update golang deps non-major [[#800](https://github.com/woodpecker-ci/autoscaler/pull/800)]
+- Update pre-commit hook igorshubovych/markdownlint-cli to v0.50.1 [[#799](https://github.com/woodpecker-ci/autoscaler/pull/799)]
+- Update golang deps non-major [[#798](https://github.com/woodpecker-ci/autoscaler/pull/798)]
+- Update docker.io/woodpeckerci/plugin-ready-release-go Docker tag to v4.1.4 [[#797](https://github.com/woodpecker-ci/autoscaler/pull/797)]
+- Update golang deps non-major [[#796](https://github.com/woodpecker-ci/autoscaler/pull/796)]
+- Update golang deps non-major [[#794](https://github.com/woodpecker-ci/autoscaler/pull/794)]
+
+### Misc
+
+- [pre-commit.ci] pre-commit autoupdate [[#809](https://github.com/woodpecker-ci/autoscaler/pull/809)]
+
 ## [2.1.0](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.0) - 2026-11-16
 
 ### ❤️ Thanks to all contributors! ❤️
