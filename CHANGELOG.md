@@ -1,9 +1,10 @@
 # Changelog
 
-## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-24
+## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-25
 
 ### 📦️ Dependency
 
+- Update module github.com/urfave/cli/v3 to v3.16.3 [[#821](https://github.com/woodpecker-ci/autoscaler/pull/821)]
 - Update golang deps non-major [[#820](https://github.com/woodpecker-ci/autoscaler/pull/820)]
 - Update pre-commit hook hadolint/hadolint to v2.17.0 [[#819](https://github.com/woodpecker-ci/autoscaler/pull/819)]
 - Update golang deps non-major [[#818](https://github.com/woodpecker-ci/autoscaler/pull/818)]
