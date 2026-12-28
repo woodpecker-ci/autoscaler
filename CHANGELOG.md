@@ -1,9 +1,10 @@
 # Changelog
 
-## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-27
+## [2.1.1](https://github.com/woodpecker-ci/autoscaler/releases/tag/2.1.1) - 2026-12-28
 
 ### 📦️ Dependency
 
+- Update golang deps non-major [[#823](https://github.com/woodpecker-ci/autoscaler/pull/823)]
 - Update module github.com/urfave/cli/v3 to v3.17.0 [[#822](https://github.com/woodpecker-ci/autoscaler/pull/822)]
 - Update module github.com/urfave/cli/v3 to v3.16.3 [[#821](https://github.com/woodpecker-ci/autoscaler/pull/821)]
 - Update golang deps non-major [[#820](https://github.com/woodpecker-ci/autoscaler/pull/820)]
