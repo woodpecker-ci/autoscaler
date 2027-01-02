@@ -103,7 +103,8 @@ func (p *provider) DeployAgent(ctx context.Context, agent *woodpecker.Agent, cap
 	}
 
 	userData, err := cloudinit.RenderUserDataTemplate(p.config, agent, cloudinit.RenderOption{
-		PreExec: blackholeMetadataAPI,
+		Capability: capability,
+		PreExec:    blackholeMetadataAPI,
 	})
 	if err != nil {
 		return fmt.Errorf("%s: cloudinit.RenderUserDataTemplate: %w", p.name, err)
@@ -228,7 +229,9 @@ func (p *provider) BillingModel() types.BillingModel {
 func (p *provider) Capabilities(_ context.Context) ([]types.Capability, error) {
 	// TODO: add native k8s and local backend (with FreeBSD) support
 	return []types.Capability{{
-		Platform: "linux/amd64",
-		Backend:  types.BackendDocker,
+		Platform:     "linux/amd64",
+		Backend:      types.BackendDocker,
+		Location:     p.region.ID,
+		InstanceType: p.plan.ID,
 	}}, nil
 }

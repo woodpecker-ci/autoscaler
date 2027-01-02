@@ -1,6 +1,8 @@
 package config
 
 import (
+	"maps"
+	"regexp"
 	"time"
 
 	"go.woodpecker-ci.org/autoscaler/engine/types"
@@ -25,6 +27,8 @@ type Config struct {
 	AgentCreationTimeout time.Duration
 	UserData             string // cloudinit template
 	ExtraAgentLabels     map[string]string
+	AutoAgentLabels      bool
+	Provider             string
 
 	// BillingModel is taken from the selected provider and selects the teardown
 	// policy the engine applies to idle agents.
@@ -37,4 +41,31 @@ type Config struct {
 	// long before each paid-hour boundary an idle agent becomes eligible for
 	// teardown.
 	AgentBillingTeardownMargin time.Duration
+}
+
+// Provider identifiers must survive both the Compose environment and the
+// agent's comma-separated label list as a single literal value.
+var labelValue = regexp.MustCompile(`^[a-zA-Z0-9._:/-]+$`)
+
+// AgentLabelsFor returns the exact custom labels to use for both scheduling
+// and provisioning. Explicit labels, including mandatory ones, take priority.
+func (c *Config) AgentLabelsFor(capability types.Capability) map[string]string {
+	if !c.AutoAgentLabels {
+		return maps.Clone(c.ExtraAgentLabels)
+	}
+
+	labels := make(map[string]string)
+	maps.Copy(labels, c.ExtraAgentLabels)
+	add := func(name, value string) {
+		key := "autoscaler.woodpecker-ci.org/" + name
+		_, explicit := labels[key]
+		_, mandatory := labels["!"+key]
+		if !explicit && !mandatory && labelValue.MatchString(value) {
+			labels[key] = value
+		}
+	}
+	add("provider", c.Provider)
+	add("location", capability.Location)
+	add("instance-type", capability.InstanceType)
+	return labels
 }

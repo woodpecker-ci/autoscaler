@@ -136,7 +136,7 @@ func TestCapabilities(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, []types.Capability{
 		{Platform: "linux/amd64", Backend: types.BackendDocker},
-		{Platform: "linux/arm64", Backend: types.BackendDocker},
+		{Platform: "linux/arm64", Backend: types.BackendDocker, InstanceType: "VM.Standard.A1.Flex"},
 	}, caps)
 }
 
@@ -206,12 +206,20 @@ func TestUserDataIsBase64EncodedAndBlocksTheMetadataService(t *testing.T) {
 		Return(core.LaunchInstanceResponse{}, nil).Once()
 
 	p := testProvider(compute, mocks.NewMockIdentityClient(t))
-	require.NoError(t, p.DeployAgent(t.Context(), testAgent, testCapability))
+	p.config.AutoAgentLabels = true
+	p.config.Provider = "oracle"
+	p.availabilityDomains = []string{"AD-1"}
+	caps, err := p.Capabilities(t.Context())
+	require.NoError(t, err)
+	require.NoError(t, p.DeployAgent(t.Context(), testAgent, caps[0]))
 
 	decoded, err := b64.StdEncoding.DecodeString(captured.Metadata[metadataUserKey])
 	require.NoError(t, err)
 
 	userData := string(decoded)
+	assert.Contains(t, userData, "autoscaler.woodpecker-ci.org/provider=oracle")
+	assert.Contains(t, userData, "autoscaler.woodpecker-ci.org/location=AD-1")
+	assert.Contains(t, userData, "autoscaler.woodpecker-ci.org/instance-type=VM.Standard.E4.Flex")
 	assert.True(t, strings.HasPrefix(userData, "#cloud-config"))
 	for _, rule := range blockMetadataAPI {
 		assert.Contains(t, userData, rule)

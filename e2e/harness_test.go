@@ -1,7 +1,6 @@
 package e2e_test
 
 import (
-	"maps"
 	"testing"
 	"time"
 
@@ -78,7 +77,7 @@ func (h *harness) connectAgents(t *testing.T) {
 		if agent.LastContact != 0 {
 			continue
 		}
-		agent.CustomLabels = maps.Clone(h.config.ExtraAgentLabels)
+		agent.CustomLabels = h.config.AgentLabelsFor(capability)
 		agent.Platform = capability.Platform
 		agent.Backend = string(capability.Backend)
 		agent.LastContact = time.Now().Unix()
@@ -97,7 +96,7 @@ func (h *harness) addConnectedAgent(t *testing.T, name string, capability types.
 	agent.Backend = string(capability.Backend)
 	agent.LastContact = time.Now().Unix()
 	agent.LastWork = time.Now().Add(-2 * time.Minute).Unix()
-	agent.CustomLabels = maps.Clone(h.config.ExtraAgentLabels)
+	agent.CustomLabels = h.config.AgentLabelsFor(capability)
 	h.woodpecker.put(agent)
 	h.provider.deployed[name] = capability
 	return agent

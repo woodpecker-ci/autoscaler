@@ -26,6 +26,49 @@ func TestRealQueueLabelsRouteToMatchingPlatforms(t *testing.T) {
 	require.ElementsMatch(t, []types.Capability{dockerAMD64, dockerARM64}, h.provider.deployedCapabilities())
 }
 
+func TestAutomaticAgentLabels(t *testing.T) {
+	t.Parallel()
+
+	const prefix = "autoscaler.woodpecker-ci.org/"
+	cfg := testConfig(0, 3)
+	cfg.Provider = "aws"
+	cfg.AutoAgentLabels = true
+	cfg.ExtraAgentLabels = map[string]string{"!team": "ci"}
+	arm := dockerARM64
+	arm.Location = "eu-central-1"
+	arm.InstanceType = "t4g.micro"
+	h := newHarness(t, cfg, dockerAMD64, arm)
+
+	task := realWorkflowTask("build", "")
+	task.Labels["team"] = "ci"
+	task.Labels[prefix+"provider"] = "aws"
+	task.Labels[prefix+"location"] = arm.Location
+	task.Labels[prefix+"instance-type"] = arm.InstanceType
+	unavailable := realWorkflowTask("no-such-region", "")
+	unavailable.Labels["team"] = "ci"
+	unavailable.Labels[prefix+"location"] = "us-east-1"
+	h.woodpecker.queue.Pending = []woodpecker.Task{task, unavailable}
+
+	h.reconcile(t)
+	h.reconcile(t)
+	require.Equal(t, []types.Capability{arm}, h.provider.deployedCapabilities())
+
+	h.connectAgents(t)
+	id := h.agentIDForPlatform(t, arm.Platform)
+	h.markIdle()
+	h.reconcile(t)
+	require.Len(t, h.provider.deployed, 1)
+	require.Equal(t, id, h.agentIDForPlatform(t, arm.Platform))
+	require.False(t, h.woodpecker.agents[id].NoSchedule)
+	require.Equal(t, map[string]string{
+		"!team":                  "ci",
+		prefix + "provider":      "aws",
+		prefix + "location":      arm.Location,
+		prefix + "instance-type": arm.InstanceType,
+	}, h.woodpecker.agents[id].CustomLabels)
+	require.Equal(t, map[string]string{"!team": "ci"}, cfg.ExtraAgentLabels)
+}
+
 // TestTaskWithoutPlatformUsesFirstCapability checks that an unconstrained
 // task is served by the first capability the provider advertises.
 func TestTaskWithoutPlatformUsesFirstCapability(t *testing.T) {

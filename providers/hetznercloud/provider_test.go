@@ -13,6 +13,24 @@ import (
 	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
 )
 
+func TestCapabilities(t *testing.T) {
+	x86 := &hcloud.ServerType{Name: "cx23", Architecture: hcloud.ArchitectureX86}
+	arm := &hcloud.ServerType{Name: "cax11", Architecture: hcloud.ArchitectureARM}
+	nbg := &hcloud.Location{Name: "nbg1"}
+	p := &provider{deployCandidates: []deployCandidate{
+		{serverType: x86, location: nbg},
+		{serverType: arm, location: nbg},
+		{serverType: x86}, // Hetzner may choose the location on fallback.
+	}}
+
+	caps, err := p.Capabilities(t.Context())
+	assert.NoError(t, err)
+	assert.Equal(t, []types.Capability{
+		{Platform: "linux/amd64", Backend: types.BackendDocker, InstanceType: "cx23"},
+		{Platform: "linux/arm64", Backend: types.BackendDocker, Location: "nbg1", InstanceType: "cax11"},
+	}, caps)
+}
+
 func TestDeployAgent(t *testing.T) {
 	mockImage := &hcloud.Image{Architecture: hcloud.ArchitectureX86, Name: "mock-image"}
 

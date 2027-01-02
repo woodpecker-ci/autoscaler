@@ -167,6 +167,8 @@ func TestResolveCapabilityQueriesImageOnce(t *testing.T) {
 	p, mux := newTestProvider(t)
 	p.capability = nil
 	p.imageRef = "image-456"
+	p.region = "RegionOne"
+	p.flavorRef = "flavor-123"
 
 	requests := 0
 	mux.HandleFunc("GET /images/image-456", func(w http.ResponseWriter, _ *http.Request) {
@@ -176,7 +178,9 @@ func TestResolveCapabilityQueriesImageOnce(t *testing.T) {
 
 	require.NoError(t, p.resolveCapability(t.Context()))
 
-	want := []types.Capability{{Platform: "linux/arm64", Backend: types.BackendDocker}}
+	want := []types.Capability{{
+		Platform: "linux/arm64", Backend: types.BackendDocker, Location: "RegionOne", InstanceType: "flavor-123",
+	}}
 	for range 2 {
 		got, err := p.Capabilities(t.Context())
 		require.NoError(t, err)

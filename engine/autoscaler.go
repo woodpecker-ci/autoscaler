@@ -71,7 +71,7 @@ func NewAutoscaler(ctx context.Context, p types.Provider, client server.Client, 
 // it to match the desired capacity based on the current queue state.
 //
 // The decision is per-bucket: each provider capability merged with the
-// configured ExtraAgentLabels is one bucket, and we ask the planner how
+// configured and generated agent labels is one bucket, and we ask the planner how
 // much each bucket needs to scale up or down. Tasks that no bucket can
 // serve are excluded from the math — spinning up agents that can't run
 // them wouldn't help.

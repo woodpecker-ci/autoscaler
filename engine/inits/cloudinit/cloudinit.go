@@ -8,12 +8,14 @@ import (
 	"text/template"
 
 	"go.woodpecker-ci.org/autoscaler/config"
+	"go.woodpecker-ci.org/autoscaler/engine/types"
 	"go.woodpecker-ci.org/woodpecker/v3/woodpecker-go/woodpecker"
 )
 
 type RenderOption struct {
-	PreExec  []string
-	PostExec []string
+	Capability types.Capability
+	PreExec    []string
+	PostExec   []string
 }
 
 // RenderUserDataTemplate renders the user data template for an Agent
@@ -53,7 +55,7 @@ func RenderUserDataTemplate(config *config.Config, agent *woodpecker.Agent, r Re
 
 	maps.Copy(params.Environment, config.Environment)
 
-	params.Environment["WOODPECKER_AGENT_LABELS"] = genExtraAgentLabels(config.ExtraAgentLabels)
+	params.Environment["WOODPECKER_AGENT_LABELS"] = genExtraAgentLabels(config.AgentLabelsFor(r.Capability))
 
 	var userData bytes.Buffer
 	if err := tmpl.Execute(&userData, params); err != nil {

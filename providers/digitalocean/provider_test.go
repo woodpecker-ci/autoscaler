@@ -412,11 +412,13 @@ func TestRemoveAgentDeletesMatchingDroplet(t *testing.T) {
 }
 
 func TestCapabilities(t *testing.T) {
-	p := &provider{name: "digitalocean"}
+	p := &provider{region: godo.Region{Slug: "nyc1"}, size: godo.Size{Slug: "s-1vcpu-1gb"}}
 
 	caps, err := p.Capabilities(t.Context())
 	require.NoError(t, err)
-	assert.Equal(t, []types.Capability{{Platform: "linux/amd64", Backend: types.BackendDocker}}, caps)
+	assert.Equal(t, []types.Capability{{
+		Platform: "linux/amd64", Backend: types.BackendDocker, Location: "nyc1", InstanceType: "s-1vcpu-1gb",
+	}}, caps)
 }
 
 func TestDeployAgentRejectsUnsupportedCapability(t *testing.T) {

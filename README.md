@@ -35,6 +35,22 @@ services:
 
 The agents will use `WOODPECKER_GRPC_ADDR` and an agent token automatically created on the server by the autoscaler to connect to the server. Therefore the `WOODPECKER_GRPC_ADDR` has to be publicly accessible from the newly created agents. Check for example how you could use [caddy](https://woodpecker-ci.org/docs/administration/configuration/server#caddy) to expose the grpc connection.
 
+## Agent labels
+
+By default the autoscaler advertises the following labels on agents and uses them to match queued workflows.
+
+- `autoscaler.woodpecker-ci.org/provider` matches `WOODPECKER_PROVIDER`, for example `hetznercloud`.
+- `autoscaler.woodpecker-ci.org/location` identifies the region, location, zone or availability domain.
+- `autoscaler.woodpecker-ci.org/instance-type` identifies the machine type, plan, size, shape or OpenStack flavor ID.
+
+Only values shared by all fallback candidates for the same platform and backend are advertised.
+For example, if an AWS pool can start an `m6i.large` in either of two regions, it advertises the instance type and omits the location.
+Workflows requiring a specific region won't trigger scaling in that pool.
+
+You can set your own labels with `WOODPECKER_AGENT_LABELS`. An explicit label, including a mandatory one prefixed with `!`, takes precedence over a generated label with the same key.
+Set `WOODPECKER_AUTO_AGENT_LABELS=false` or `--auto-agent-labels=false` to keep only your explicit labels.
+As with any label change, the autoscaler replaces agents that report the previous labels once they are idle.
+
 ## DigitalOcean
 
 Set `WOODPECKER_PROVIDER=digitalocean` and configure at least:
