@@ -4,6 +4,7 @@
 
 ### 📦️ Dependency
 
+- Update pre-commit hook hadolint/hadolint to v2.20.0 [[#829](https://github.com/woodpecker-ci/autoscaler/pull/829)]
 - Update module github.com/rs/zerolog to v1.36.0 [[#828](https://github.com/woodpecker-ci/autoscaler/pull/828)]
 - Update golang deps non-major [[#827](https://github.com/woodpecker-ci/autoscaler/pull/827)]
 - Update golang deps non-major [[#826](https://github.com/woodpecker-ci/autoscaler/pull/826)]
